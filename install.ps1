@@ -2,7 +2,7 @@
 # 用法（任选其一）：
 #   irm https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.ps1 | iex
 #   pwsh -File install.ps1 -Dir "D:\Apps"
-# 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 把面板装进 Photoshop 的 Plug-ins → 拉起后台助手
+# 做的事：取最新版包 → 核对大小与 SHA256 → 解压 → 交给包内的 runtime\elevate-install.ps1 落盘（备份、停助手、按清单清残留、装面板）
 # 说明：包放在任何可写位置都行，不要放到 Photoshop 的 Plug-ins 目录里。
 [CmdletBinding()]
 param(
@@ -54,7 +54,11 @@ function Get-RemoteText([string]$path) {
   return [IO.File]::ReadAllText($dest)
 }
 
+# 2.2.22：先找插件自己装好的那份 node（%LOCALAPPDATA%\YuanoAI\node），再退到系统 node，
+# 最后才 winget 装 —— 与安装包内的 node 位置保持一致，不重复占一份。
 function Find-Node {
+  $local = Join-Path $env:LOCALAPPDATA 'YuanoAI\node\node.exe'
+  if (Test-Path $local) { return $local }
   $cmd = Get-Command node -ErrorAction SilentlyContinue
   if ($cmd) { return $cmd.Source }
   foreach ($p in @("$env:ProgramFiles\nodejs\node.exe", "${env:ProgramFiles(x86)}\nodejs\node.exe")) {
@@ -94,16 +98,6 @@ try {
   $root = Get-ChildItem $ex -Directory | Select-Object -First 1
   if (-not $root) { Fail '包结构不对：解压后没找到插件文件夹' }
 
-  if (Test-Path $Dir) {
-    Say "已存在 $Dir，覆盖更新…"
-    Copy-Item -Path (Join-Path $root.FullName '*') -Destination $Dir -Recurse -Force
-  } else {
-    $parent = Split-Path $Dir -Parent
-    if ($parent) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
-    Move-Item -LiteralPath $root.FullName -Destination $Dir
-  }
-  Say "已解压到 $Dir"
-
   $node = Find-Node
   $major = 0
   if ($node) {
@@ -113,8 +107,8 @@ try {
     if (Get-Command winget -ErrorAction SilentlyContinue) {
       Say '未检测到 Node.js 22，正在用 winget 静默安装（通常 10–60 秒，最长等 2 分钟）…'
       try {
-        $p = Start-Process winget -ArgumentList 'install','--id','OpenJS.NodeJS.LTS','-e','--silent','--accept-package-agreements','--accept-source-agreements' -PassThru -WindowStyle Hidden
-        if (-not $p.WaitForExit(120000)) { Say 'winget 超时，继续检查是否已装好…' }
+        $p0 = Start-Process winget -ArgumentList 'install','--id','OpenJS.NodeJS.LTS','-e','--silent','--accept-package-agreements','--accept-source-agreements' -PassThru -WindowStyle Hidden
+        if (-not $p0.WaitForExit(120000)) { Say 'winget 超时，继续检查是否已装好…' }
       } catch { }
       $node = Find-Node
       $major = 0
@@ -126,26 +120,32 @@ try {
   }
   Say "Node.js $(& $node -v)"
 
-  Push-Location $Dir
-  try {
-    $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-    if ($isAdmin) {
-      & $node install.mjs
-      $code = $LASTEXITCODE
-    } else {
-      Say '面板要装进 Photoshop 的 Plug-ins（在 Program Files 下），需要一次管理员确认…'
-      $p2 = Start-Process -FilePath $node -ArgumentList 'install.mjs' -WorkingDirectory $Dir -Verb RunAs -Wait -PassThru -WindowStyle Hidden
-      $code = $p2.ExitCode
-    }
-    if ($code -ne 0) { Fail "面板没装进 Photoshop 的 Plug-ins，原因见 $Dir\安装.log" }
-  } finally { Pop-Location }
-  Say '面板已装进 Photoshop 的 Plug-ins'
+  # 2.2.22：不再自己往安装目录里拷文件 —— 交给包里的安装器，它才有备份、
+  # 「正在出图就等这一单画完」、按清单清残留、失败回滚这一整套。
+  $elev = Join-Path $root.FullName 'runtime\elevate-install.ps1'
+  if (-not (Test-Path $elev)) { Fail '包结构不对：里面没有 runtime\elevate-install.ps1（请重新下载最新包）' }
+  $doc = [Environment]::GetFolderPath('MyDocuments')
+  Say '面板要装进 Photoshop 的 Plug-ins（在 Program Files 下），接下来会弹一次管理员确认…'
+  $argStr = '-NoProfile -ExecutionPolicy Bypass -File "' + $elev + '" -Src "' + $root.FullName + '" -Target "' + $Dir + '" -Node "' + $node + '" -Documents "' + $doc + '"'
+  $proc = Start-Process powershell.exe -ArgumentList $argStr -Verb RunAs -Wait -PassThru
+  $code = $proc.ExitCode
+  $logPath = Join-Path $doc 'SmartEdit-Work\安装-提权.log'
+  if ($code -eq 3) { Fail '已取消管理员授权：一个文件都没改，旧版继续可用' }
+  if ($code -eq 4) { Fail '后台还在出图或助手停不下来，这次没动文件；等这一单画完，重跑这条命令即可' }
+  if ($code -eq 5) { Fail "复制失败，旧版已还原；详见 $logPath" }
+  if ($code -eq 6) { Fail "面板没装进 Photoshop 的 Plug-ins，旧版已还原；详见 $logPath" }
+  if ($code -eq 7) { Fail "安装失败且旧版还原没做成；旧版备份保留着，位置写在 $(Join-Path $doc 'SmartEdit-Work\rollback-pending.json')" }
+  if ($code -ne 0) { Fail "安装器返回 $code，详见 $logPath" }
+  Say "已装到 $Dir"
 
-  $wsf = Join-Path $Dir '后台启动.wsf'
-  if (Test-Path $wsf) {
-    Start-Process wscript.exe -ArgumentList "`"$wsf`"" -Wait
-  } else {
-    Start-Process $node -ArgumentList 'assistant.mjs','--background' -WorkingDirectory $Dir -WindowStyle Hidden
+  # 安装器只落盘，不起后台进程 —— 这一步和「双击启动助手.cmd」等价。
+  Say '拉起后台助手…'
+  $null = & schtasks.exe /run /tn 'YuanoAI Assistant' 2>&1
+  if ($LASTEXITCODE -ne 0) {
+    $starter = Join-Path $Dir '启动助手.cmd'
+    if (Test-Path $starter) {
+      Start-Process cmd.exe -ArgumentList '/c', ('"' + $starter + '"') -WorkingDirectory $Dir -Wait
+    }
   }
 
   Say '安装完成'
