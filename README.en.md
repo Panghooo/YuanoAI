@@ -145,7 +145,7 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
-1. Requires Photoshop 2025 (26.0) or newer. Fully quit Photoshop before installing — if it is still running, the installer stops at the first step and does nothing. On Windows you never install Node.js yourself — if it is missing the installer downloads and sets it up (about 100 MB, 1 to 3 minutes, needs a network connection); macOS needs Node.js 22 or newer
+1. Requires Photoshop 2025 (26.0) or newer. **You can install with Photoshop still open** — if Photoshop is holding the panel files they are left alone until you quit, then written on the way out, so restart Photoshop once after installing to see the new panel. On Windows you never install Node.js yourself — if it is missing the installer downloads and sets it up (about 100 MB, 1 to 3 minutes, needs a network connection); macOS needs Node.js 22 or newer
 2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
 3. **Unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click the installer inside it:
    - macOS: 「一键安装.command」
@@ -189,7 +189,7 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 
 ## Upgrade
 
-- **Update from the panel (recommended)**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
+- **Update from the panel (recommended)**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, then asks for a single admin approval and finishes in seconds (if Photoshop is holding the panel files they are written when you quit). You never go looking for a package. The state moves through installed → reconnecting to the new helper → done, and if the new helper does not come up it says "plugin installed · helper connection failed", so a bad install is never mistaken for a bad connection. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
 - **Manual swap**: unzip a new package anywhere, quit Photoshop, double-click 「一键安装.cmd」 (`一键安装.command` on macOS) — it detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history. The freshly unzipped copy can then be deleted.
 - **An older package will not downgrade you**: if you run the installer from a build older than the one in `Documents/袁宇宙AI-Win`, it notices the newer home and installs from there instead.
 - **A failed upgrade rolls back automatically**: the existing panel is backed up first, and if writing the new one fails part-way the old copy is put back. The panel then only reports "update did not finish" — it never leaves a half-written panel behind.
@@ -237,4 +237,7 @@ docs/        panel screenshots used in the READMEs
 update.json  update manifest: version, per-platform size / sha256 / download URL, release notes
 README.md    Chinese readme
 README.en.md this file
+CHANGELOG.md changelog: user-visible changes only
 ```
+
+The `install.ps1` / `install.sh` scripts only fetch, verify and unzip; the actual write is handed to the `runtime` installer inside the package (backup, wait for a running job, prune by manifest, roll back on failure), so both platforms behave the same way.
