@@ -60,6 +60,12 @@ ROOT=""
 for d in "$TMP/ex"/*/; do ROOT="${d%/}"; break; done
 [ -n "$ROOT" ] && [ -d "$ROOT" ] || die "包结构不对：解压后没找到插件文件夹"
 
+# 2.2.22：覆盖前先把正在跑的助手停掉（它占着运行文件）；旧版目录里没有这个脚本的新装直接跳。
+if [ -f "$DIR/runtime/mac-launch.mjs" ]; then
+  say "先停掉在跑的助手…"
+  ( cd "$DIR" && "$NODE" runtime/mac-launch.mjs --stop ) >/dev/null 2>&1 || true
+fi
+
 if [ -d "$DIR" ]; then
   say "已存在 $DIR，覆盖更新…"
   mkdir -p "$DIR"
@@ -71,13 +77,15 @@ fi
 chmod +x "$DIR"/*.command 2>/dev/null || true
 say "已解压到 $DIR"
 
+# 2.2.22：install.mjs 与 mac-launch.mjs 都在 runtime/ 下，不再在包根。
+[ -f "$DIR/runtime/install.mjs" ] || die "包结构不对：没有 runtime/install.mjs（请重新下载最新包）"
 cd "$DIR"
-if "$NODE" install.mjs; then
+if "$NODE" runtime/install.mjs; then
   say "面板已装进 Photoshop 的 Plug-ins"
 else
   die "面板没装进 Photoshop 的 Plug-ins，原因见 $DIR/安装.log；若提示权限不足，改用：sudo bash install.sh"
 fi
-"$NODE" mac-launch.mjs --start || die "助手没能起来，详见上面的输出"
+"$NODE" runtime/mac-launch.mjs --start || die "助手没能起来，详见上面的输出"
 say "安装完成"
 say "打开 Photoshop → 插件 → 袁宇宙 AI；首次打开会自动建好工作目录（文档 / SmartEdit-Work）"
 say "在「设置」里扫码登录即梦、连接 ChatGPT，就能开始出图"
