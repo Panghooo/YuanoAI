@@ -7,8 +7,8 @@
     "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
     "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.3.0-win.zip"
   ],
-  "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup.exe 就能装，不用解压、不用找脚本\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
-  "pubDate": "2026-12-31 14:23",
+  "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup 就能装，不用解压、不用找脚本（Windows / macOS 各一份）\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 首次提供 macOS 安装包：面板、助手在 Mac 上同样可用\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
+  "pubDate": "2026-12-31 16:06",
   "platform": "win",
   "builds": {
     "win": {
@@ -20,9 +20,22 @@
         "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
         "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.3.0-win.zip"
       ],
-      "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup.exe 就能装，不用解压、不用找脚本\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
-      "pubDate": "2026-12-31 14:23",
+      "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup 就能装，不用解压、不用找脚本（Windows / macOS 各一份）\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 首次提供 macOS 安装包：面板、助手在 Mac 上同样可用\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
+      "pubDate": "2026-12-31 16:06",
       "platform": "win"
+    },
+    "mac": {
+      "version": "2.3.0",
+      "size": 1306307,
+      "sha256": "671745d1e1f564258bc71e4b2bfeb0c21830155a65b1c062f27b5992c90b2a04",
+      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-mac.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-mac.zip",
+        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.3.0-mac.zip"
+      ],
+      "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup 就能装，不用解压、不用找脚本（Windows / macOS 各一份）\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 首次提供 macOS 安装包：面板、助手在 Mac 上同样可用\n· 修复已知问题\n\n安装：双击 Setup.dmg，再双击里面的安装器；或解压压缩包，双击「一键安装.command」。首次打开若提示「无法验证开发者」，在安装器上右键 →「打开」。需要 Node.js 22 或更新版本。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
+      "pubDate": "2026-12-31 16:06",
+      "platform": "mac"
     }
   }
 }
