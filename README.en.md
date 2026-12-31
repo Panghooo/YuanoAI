@@ -143,15 +143,33 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 ## Install
 
-Windows and macOS follow the exact same steps; only the installer's file extension differs.
+On Windows the recommended way is the installer — just double-click it. On macOS use the install script inside the zip. Everything after that is the same on both platforms.
 
-1. Requires Photoshop 2025 (26.0) or newer. **You can install with Photoshop still open** — if Photoshop is holding the panel files they are left alone until you quit, then written on the way out, so restart Photoshop once after installing to see the new panel. On Windows you never install Node.js yourself — if it is missing the installer downloads and sets it up (about 100 MB, 1 to 3 minutes, needs a network connection); macOS needs Node.js 22 or newer
-2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
-3. **Unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click the installer inside it:
-   - macOS: 「一键安装.command」
-   - Windows: 「一键安装.cmd」
-4. Approve the single admin prompt (the panel is written into Program Files); once you see "installed", you are done
-5. Restart Photoshop and open 「袁宇宙AI」 under Plugins; on first open the panel creates the working folder and starts the helper by itself. Scan the QR code to log into Dreamina; for the ChatGPT side just sign in from the panel — the helper installs and wires up the Codex CLI by itself
+### Windows (recommended): double-click the installer
+
+1. Download `yuanyuzhou-ai-<version>-win-setup.exe` from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest) and double-click it
+2. Click "Install". A small console window opens and reports progress as `[1/6]` … `[6/6]`: check environment → detect Photoshop → set up runtime → install panel → start helper → verify. The runtime step asks for one admin prompt (the panel is written into Program Files) — click Yes
+3. The last line of that window is the verdict, one of three:
+   - installed, helper started
+   - plugin installed, helper failed to start — restart the helper yourself
+   - install did not finish — see `%LOCALAPPDATA%\YuanoAI\logs\install.log`, which is written from the moment you double-click and is kept even when the install fails
+4. Open Photoshop and load 「袁宇宙AI」 under Plugins
+
+The installer needs no unzipping, leaves no temp files, and lays down the same files as the zip. Only one install can run at a time; double-clicking again just prints "安装程序正在运行，请勿重复打开" (the installer is already running).
+
+### Windows (alternative): zip + script
+
+Download `yuanyuzhou-ai-<version>-win.zip`, **unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click 「一键安装.cmd」 inside it. It runs the same install logic and ends in the same result; the unzipped folder can be deleted afterwards.
+
+### macOS: zip + script
+
+Download `yuanyuzhou-ai-<version>-mac.zip`, unzip it and double-click 「一键安装.command」.
+
+### Common requirements
+
+- Requires Photoshop 2025 (26.0) or newer. **Quit Photoshop first** — with Photoshop still running the install stops at that step and tells you to close it instead of forcing files in
+- On Windows you never install Node.js yourself — if it is missing the installer downloads and sets it up (about 100 MB, 1 to 3 minutes, needs a network connection); macOS needs Node.js 22 or newer
+- On first open the panel creates the working folder and starts the helper by itself. Scan the QR code to log into Dreamina; for the ChatGPT side just sign in from the panel — the helper installs and wires up the Codex CLI by itself
 
 **Where things land — two places, the script sorts them out, you never pick a path.**
 
@@ -162,7 +180,7 @@ Windows and macOS follow the exact same steps; only the installer's file extensi
   This is the plugin location Photoshop has scanned since the CS days, so 2025 (26.0) and newer all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the panel goes into each of them in one go.
 - **The helper** → `Documents/袁宇宙AI-Win` (`Documents/袁宇宙AI-Mac` on macOS). The helper writes logs, stores its engines and updates itself; living inside `Program Files` would leave it fighting permissions and file locks, so it does not share a home with the panel. The script creates this folder for you.
 
-**So the folder you unzipped can be deleted.** The installer tells you once it is done: removing that desktop/Downloads copy does not affect anything, and from then on you start the helper or uninstall from `Documents/袁宇宙AI-Win`.
+**So the folder you unzipped can be deleted.** The installer route has no unzipped folder at all; if you used the zip, removing that desktop/Downloads copy does not affect anything. From then on you start the helper or uninstall from `Documents/袁宇宙AI-Win`.
 
 > If you would rather not use the script, you can place the panel by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop (the panel works, but the helper will not be set up — not recommended).
 > Do not drop the whole package into `Plug-ins` — that makes Photoshop load a second copy.
@@ -190,7 +208,7 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 ## Upgrade
 
 - **Update from the panel (recommended)**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, then asks for a single admin approval and finishes in seconds (if Photoshop is holding the panel files they are written when you quit). You never go looking for a package. The state moves through installed → reconnecting to the new helper → done, and if the new helper does not come up it says "plugin installed · helper connection failed", so a bad install is never mistaken for a bad connection. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
-- **Manual swap**: unzip a new package anywhere, quit Photoshop, double-click 「一键安装.cmd」 (`一键安装.command` on macOS) — it detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history. The freshly unzipped copy can then be deleted.
+- **Manual swap**: quit Photoshop, then either double-click the installer for the new version on Windows (or unzip the new package and double-click 「一键安装.cmd」; on macOS unzip and double-click 「一键安装.command」) — it detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history.
 - **An older package will not downgrade you**: if you run the installer from a build older than the one in `Documents/袁宇宙AI-Win`, it notices the newer home and installs from there instead.
 - **A failed upgrade rolls back automatically**: the existing panel is backed up first, and if writing the new one fails part-way the old copy is put back. The panel then only reports "update did not finish" — it never leaves a half-written panel behind.
 - **If an upgrade did fail**: every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of every `Plug-ins` location, the install log and the full log of that run; the run itself is recorded in `升级.log` in the same folder. Send those two back and the cause can be located without the user digging through install directories.
@@ -231,7 +249,7 @@ If the panel says the helper is not running, use the repair button inside the pa
 ## Repository layout
 
 ```
-dist/        release packages (online updates pull from here, win and mac kept apart)
+dist/        release packages (online updates pull from here, win and mac kept apart; Windows also has a setup.exe installer)
 spec/        UI design specification (a fresh copy with every release)
 docs/        panel screenshots used in the READMEs
 update.json  update manifest: version, per-platform size / sha256 / download URL, release notes
