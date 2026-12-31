@@ -143,7 +143,7 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 ## Install
 
-On Windows the recommended way is the installer — just double-click it. On macOS use the install script inside the zip. Everything after that is the same on both platforms.
+Both platforms recommend the installer — just double-click it. The zip + script route does exactly the same thing if you prefer it.
 
 ### Windows (recommended): double-click the installer
 
@@ -157,13 +157,23 @@ On Windows the recommended way is the installer — just double-click it. On mac
 
 The installer needs no unzipping, leaves no temp files, and lays down the same files as the zip. Only one install can run at a time; double-clicking again just prints "安装程序正在运行，请勿重复打开" (the installer is already running).
 
+### macOS (recommended): double-click the installer
+
+1. Download `yuanyuzhou-ai-<version>-mac-setup.dmg` from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest) and open it
+2. Double-click `袁宇宙AI-Mac-Setup-<version>.app` inside — it starts installing by itself, no button to press
+3. Progress runs through `[1/6]` … `[6/6]` exactly like on Windows; step 4 asks for one system authorization (your login password, the only step that needs it)
+4. The verdict is one of the same three. The log lives at `~/Library/Application Support/YuanoAI/logs/install.log` and is written from the moment you double-click
+5. Hit "Done" to close the window, open Photoshop and load 「袁宇宙AI」 under Plugins
+
+> The installer is self-signed: the first time you open it macOS may say it cannot verify the developer — right-click it → Open → Open, and it will not ask again. The dmg also carries a `使用说明.txt` you can read before installing, and the installer itself can be deleted afterwards without affecting the installed plugin.
+
 ### Windows (alternative): zip + script
 
 Download `yuanyuzhou-ai-<version>-win.zip`, **unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click 「一键安装.cmd」 inside it. It runs the same install logic and ends in the same result; the unzipped folder can be deleted afterwards.
 
-### macOS: zip + script
+### macOS (alternative): zip + script
 
-Download `yuanyuzhou-ai-<version>-mac.zip`, unzip it and double-click 「一键安装.command」.
+Download `yuanyuzhou-ai-<version>-mac.zip`, unzip it and double-click 「一键安装.command」. Same install logic, progress shown in the Terminal window, same result and same log.
 
 ### Common requirements
 
@@ -208,7 +218,7 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 ## Upgrade
 
 - **Update from the panel (recommended)**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, then asks for a single admin approval and finishes in seconds (if Photoshop is holding the panel files they are written when you quit). You never go looking for a package. The state moves through installed → reconnecting to the new helper → done, and if the new helper does not come up it says "plugin installed · helper connection failed", so a bad install is never mistaken for a bad connection. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
-- **Manual swap**: quit Photoshop, then either double-click the installer for the new version on Windows (or unzip the new package and double-click 「一键安装.cmd」; on macOS unzip and double-click 「一键安装.command」) — it detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history.
+- **Manual swap**: quit Photoshop, then double-click the installer for the new version on either platform (Windows `win-setup.exe`; on macOS the app inside the new `mac-setup.dmg`) — or unzip the new package and double-click 「一键安装.cmd」 / 「一键安装.command」. It detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history.
 - **An older package will not downgrade you**: if you run the installer from a build older than the one in `Documents/袁宇宙AI-Win`, it notices the newer home and installs from there instead.
 - **A failed upgrade rolls back automatically**: the existing panel is backed up first, and if writing the new one fails part-way the old copy is put back. The panel then only reports "update did not finish" — it never leaves a half-written panel behind.
 - **If an upgrade did fail**: every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of every `Plug-ins` location, the install log and the full log of that run; the run itself is recorded in `升级.log` in the same folder. Send those two back and the cause can be located without the user digging through install directories.
@@ -249,7 +259,7 @@ If the panel says the helper is not running, use the repair button inside the pa
 ## Repository layout
 
 ```
-dist/        release packages (online updates pull from here, win and mac kept apart; Windows also has a setup.exe installer)
+dist/        release packages (online updates pull from here, win and mac kept apart; both platforms also have a Setup installer)
 spec/        UI design specification (a fresh copy with every release)
 docs/        panel screenshots used in the READMEs
 update.json  update manifest: version, per-platform size / sha256 / download URL, release notes
