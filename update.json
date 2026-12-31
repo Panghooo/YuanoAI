@@ -1,27 +1,27 @@
 {
   "version": "2.3.0",
-  "size": 1318653,
-  "sha256": "03dfeb5867ad7e7aef55d377dd3388d24e1ab18dd499d0d37cb1d73754799171",
+  "size": 1320033,
+  "sha256": "9591bccbf30f69d5fbdb9f8955eb96806e684522ead67fc19f94aca358ef0adf",
   "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
   "urls": [
     "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
     "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.3.0-win.zip"
   ],
   "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup.exe 就能装，不用解压、不用找脚本\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
-  "pubDate": "2026-12-31 14:14",
+  "pubDate": "2026-12-31 14:23",
   "platform": "win",
   "builds": {
     "win": {
       "version": "2.3.0",
-      "size": 1318653,
-      "sha256": "03dfeb5867ad7e7aef55d377dd3388d24e1ab18dd499d0d37cb1d73754799171",
+      "size": 1320033,
+      "sha256": "9591bccbf30f69d5fbdb9f8955eb96806e684522ead67fc19f94aca358ef0adf",
       "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
       "urls": [
         "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.3.0-win.zip",
         "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.3.0-win.zip"
       ],
       "notes": "袁宇宙AI 2.3.0\n\n对比基线：v2.2.7 → v2.3.0\n\n· 新增安装器：双击 Setup.exe 就能装，不用解压、不用找脚本\n· 安装全程有进度（1/6 … 6/6）和日志，装失败也留记录\n· 面板和后台助手一起装、一起回滚，不会再出现版本对不上\n· 修复已知问题\n\n安装：双击 Setup.exe；或解压压缩包，双击「一键安装.cmd」。装完重新打开 Photoshop，在「插件」里选「袁宇宙 AI」。",
-      "pubDate": "2026-12-31 14:14",
+      "pubDate": "2026-12-31 14:23",
       "platform": "win"
     }
   }
